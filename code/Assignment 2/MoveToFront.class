@@ -1,0 +1,111 @@
+
+/*************************************************************************
+ *
+ *  Pace University
+ *  Spring 2024
+ *  Data Structures and Algorithms
+ *
+ *  Course: CS 241
+ *  Team authors: PUT THE NAMES OF ALL YOUR TEAM MEMBERS HERE
+ *  External Collaborators: PUT THE NAME OF ANY COLLABORATORS OUTSIDE YOUR TEAM HERE, IF NONE, PUT NONE
+ *  References: PUT THE LINKS TO YOUR SOURCES HERE
+ *
+ *  Assignment: PUT THE ASSIGNMENT NUMBER HERE
+ *  Problem: PUT THE MAIN PROBLEM NAME HERE
+ *  Description: PUT A BRIEF DESCRIPTION HERE
+ *
+ *  Input:
+ *  Output:
+ *
+ *  Visible data fields:
+ *  COPY DECLARATION OF VISIBLE DATA FIELDS HERE
+ *
+ *  Visible methods:
+ *  COPY SIGNATURE OF VISIBLE METHODS HERE
+ *
+ *
+ *   Remarks
+ *   -------
+ *
+ *   PUT ALL NON-CODING ANSWERS HERE
+ *  3)      LinkedList   |  ArrayList
+ *       ________________|________________
+ *  push     O(N)        | O(N)
+ *       ________________|________________
+ *  pop    O(1)          |  O(N)
+ *       ________________|________________
+ *             O(N)      |  O(N)
+ *  contains ____________|________________
+ *                       |
+ *  isEmpty    O(N)      |  O(N)
+ *          _____________|________________
+ *  toString             |
+ *              O(N)     |   O(N)
+ * 
+ * 4)For push the runtime is O(N) for both LinkedList & ArrayList because with LinkedList the push is 
+ *   O(1) since its constant to put the item in the front but it has to traverse to remove repeats which
+ *   is O(N), in total its O(N). With ArrayList you can make the push constant by doing the add method 
+ *   with 0 as the index and the item but it still has to traverse through to remove repeats making it O(N).
+ *   For LinkedList pop is O(1) because it only removes the front element which is constant. However with
+ *   ArrayList you have to get the front value first then you remove it which makes it O(N). For contains
+ *   both LinkedList & ArrayList is O(N) because they have to traverse to see if the item is in the list. 
+ *   For isEmpty both LinkedList & ArrayList is O(N) because they have to traverse through to see if the
+ *   list is empty or not. For toString both LinkedList & ArrayList is O(N because they have to traverse
+ *   through every item in the list and put them in a string. 
+ *************************************************************************/
+
+import java.util.*;
+
+public class MoveToFront<T> {
+    // data fields
+    private LinkedList<T> myList;
+    
+    // constructors
+    MoveToFront() {
+        // CODE HERE
+        myList = new LinkedList<T>();
+    }
+        
+    // other methods
+    public void push(T item) {
+        // CODE HERE
+        if (myList.contains(item)) {
+             myList.remove(item);
+         }
+
+        myList.push(item);
+
+    }
+
+    public void pop(T item) {
+        // CODE HERE
+        if (myList.getFirst() == item) {
+            myList.remove(item);
+        
+        }
+    }
+
+    public Boolean contains(T item) {
+        // CODE HERE
+        if (myList.contains(item) == true) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public Boolean isEmpty() {
+        // CODE HERE
+        if (myList.isEmpty() == true) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public String toString() {
+        // CODE HERE
+        return myList.toString();
+    }
+}
+
